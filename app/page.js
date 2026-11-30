@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Phone3D from './Phone3D'
 
 const B = '/xiaomi-14t'
 
@@ -114,6 +115,13 @@ export default function Page() {
         </div>
         <div className="scroll">Scroll pour explorer<i /></div>
       </header>
+
+      <section className="d3" id="d3">
+        <div className="d3sticky">
+          <Phone3D />
+          <div className="d3label"><span>Vue 3D</span><b>Le dos, en vrai volume.</b></div>
+        </div>
+      </section>
 
       <section className="spot" id="photo">
         <div className="media"><img className="plx" src={`${B}/img/night.jpg`} alt="Photo de nuit" /></div>
