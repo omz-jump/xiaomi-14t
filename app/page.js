@@ -1,0 +1,206 @@
+'use client'
+
+import { useEffect } from 'react'
+
+const B = '/xiaomi-14t'
+
+export default function Page() {
+  useEffect(() => {
+    let ctx
+    let lenis
+    let raf
+    const init = async () => {
+      const gsapMod = (await import('gsap')).default
+      const stMod = (await import('gsap/ScrollTrigger')).default
+      const LenisMod = (await import('lenis')).default
+      gsapMod.registerPlugin(stMod)
+      lenis = new LenisMod({ duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) })
+      const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop) }
+      raf = requestAnimationFrame(loop)
+      lenis.on('scroll', stMod.update)
+
+      const q = (s) => document.querySelector(s)
+      const qa = (s) => Array.from(document.querySelectorAll(s))
+
+      ctx = gsapMod.context(() => {
+        gsapMod.to('#eb', { opacity: 1, duration: 1.2, delay: 0.2 })
+        gsapMod.to('#h1 .l span', { y: 0, duration: 1.6, stagger: 0.14, delay: 0.35, ease: 'expo.out' })
+        gsapMod.to('#hp', { opacity: 1, duration: 1.4, delay: 0.9 })
+        gsapMod.to('#heroImg', { scale: 1, duration: 2.4, ease: 'power2.out' })
+
+        qa('.plx').forEach((img) => {
+          gsapMod.fromTo(img, { yPercent: -8 }, {
+            yPercent: 8, ease: 'none',
+            scrollTrigger: { trigger: img.closest('.spot'), start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+          })
+        })
+
+        gsapMod.to('#heroImg', {
+          yPercent: 12, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
+        })
+
+        qa('.bar .fill').forEach((f) => {
+          stMod.create({ trigger: f, start: 'top 88%', onEnter: () => { f.style.width = (f.dataset.w || '0') + '%' } })
+        })
+
+        const track = q('#htrack')
+        if (track) {
+          gsapMod.to(track, {
+            x: () => -(track.scrollWidth - window.innerWidth + 48),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hwrap', start: 'top top',
+              end: () => '+=' + (track.scrollWidth - window.innerWidth + window.innerHeight * 0.2),
+              scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+            },
+          })
+        }
+
+        qa('.spot h2, .cmp h2, .cols h2').forEach((h) => {
+          gsapMod.from(h, { y: 40, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 85%' } })
+        })
+
+        qa('.rv').forEach((el) => {
+          gsapMod.from(el, { opacity: 0, y: 30, duration: 1.3, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
+        })
+      })
+
+      const sws = qa('#picker .sw')
+      const imgs = qa('#stage img')
+      const names = ['Titan Black · verre mat', 'Titan Gray · verre mat', 'Titan Blue · verre mat', 'Lemon Green · finition PU']
+      sws.forEach((sw) =>
+        sw.addEventListener('click', () => {
+          sws.forEach((s) => s.classList.remove('on'))
+          sw.classList.add('on')
+          const i = Number(sw.dataset.i)
+          imgs.forEach((im, k) => im.classList.toggle('on', k === i))
+          const label = q('#cname')
+          if (label) label.textContent = names[i]
+        })
+      )
+
+      const onScroll = () => {
+        const bar = q('#buy'); const hero = q('.hero'); const foot = document.querySelector('footer')
+        if (!bar || !hero || !foot) return
+        const hb = hero.getBoundingClientRect().bottom
+        const ft = foot.getBoundingClientRect().top
+        bar.classList.toggle('on', hb < 0 && ft > window.innerHeight * 0.55)
+      }
+      window.addEventListener('scroll', onScroll)
+      onScroll()
+    }
+    init()
+    return () => {
+      if (ctx && ctx.revert) ctx.revert()
+      if (lenis) lenis.destroy()
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  return (
+    <main>
+      <nav><div className="w"><div className="b">Xiaomi 14T</div><div className="l">
+        <a href="#photo">Appareil photo</a><a href="#ecran">Écran</a><a href="#coloris">Coloris</a><a href="#galerie">Galerie</a>
+      </div></div></nav>
+
+      <header className="hero">
+        <div className="bg"><img id="heroImg" src={`${B}/img/hero.jpg`} alt="Xiaomi 14T" /></div>
+        <div className="veil" />
+        <div className="in">
+          <div className="eyebrow" id="eb">Titan Black · Leica</div>
+          <h1 id="h1"><span className="l"><span>Xiaomi</span></span><br /><span className="l"><span className="thin">14T</span></span></h1>
+          <p id="hp">Trois objectifs Leica, un écran 1.5K à 144 Hz et 67 W de charge. Regarde-le de près.</p>
+        </div>
+        <div className="scroll">Scroll pour explorer<i /></div>
+      </header>
+
+      <section className="spot" id="photo">
+        <div className="media"><img className="plx" src={`${B}/img/night.jpg`} alt="Photo de nuit" /></div>
+        <div className="txt rv">
+          <div className="k">Appareil photo</div>
+          <h2>La nuit, sans trépied.</h2>
+          <p>Capteur Sony IMX906 de 50 MP, ouverture f/1.7 et stabilisation optique. Ici : 23 mm, 1/50 s, ISO 800.</p>
+        </div>
+      </section>
+
+      <section className="spot right" id="ecran">
+        <div className="media"><img className="plx" src={`${B}/img/portrait.jpg`} alt="Portrait Leica" /></div>
+        <div className="txt rv">
+          <div className="k">Rendu Leica</div>
+          <h2>Des couleurs qui tiennent.</h2>
+          <p>Deux signatures : Authentic pour la retenue, Vibrant pour la couleur. Le même sujet, deux regards.</p>
+        </div>
+      </section>
+
+      <section className="cmp" id="compare"><div className="w">
+        <div className="rv">
+          <div className="k">Comparaison</div>
+          <h2>Ce que ça donne, en chiffres.</h2>
+          <p className="lead">14T face au 14T Pro, sur les trois points qui comptent au quotidien.</p>
+        </div>
+        <div className="bars">
+          {[
+            ['Charge rapide · 14T', '67 W', 56, false],
+            ['Charge rapide · 14T Pro', '120 W', 100, true],
+            ['Luminosité en pic · 14T', '4 000 nits', 100, false],
+            ['Luminosité en pic · 14T Pro', '4 000 nits', 100, true],
+            ['Poids · 14T', '195 g', 46, false],
+            ['Poids · 14T Pro', '209 g', 54, true],
+          ].map((row) => (
+            <div className={row[3] ? 'bar acc' : 'bar'} key={row[0]}>
+              <div className="top"><span>{row[0]}</span><span className="val">{row[1]}</span></div>
+              <div className="track"><div className="fill" data-w={row[2]} /></div>
+            </div>
+          ))}
+        </div>
+      </div></section>
+
+      <section className="cols" id="coloris">
+        <div className="stage" id="stage">
+          <img className="on" src={`${B}/img/hero.jpg`} alt="Titan Black" />
+          <img src={`${B}/img/angle.jpg`} alt="Titan Gray" />
+          <img src={`${B}/img/hand.jpg`} alt="Titan Blue" />
+          <img src={`${B}/img/lens.jpg`} alt="Lemon Green" />
+        </div>
+        <div className="w in rv">
+          <h2>Quatre finitions.</h2>
+          <div className="picker" id="picker">
+            <button className="sw on" data-i="0" style={{ background: 'linear-gradient(150deg,#2a2a30,#0a0a0c)' }} aria-label="Titan Black" />
+            <button className="sw" data-i="1" style={{ background: 'linear-gradient(150deg,#4f4f58,#1b1b21)' }} aria-label="Titan Gray" />
+            <button className="sw" data-i="2" style={{ background: 'linear-gradient(150deg,#2b4470,#0b1220)' }} aria-label="Titan Blue" />
+            <button className="sw" data-i="3" style={{ background: 'linear-gradient(150deg,#dcf395,#86b32c)' }} aria-label="Lemon Green" />
+          </div>
+          <div className="cname" id="cname">Titan Black · verre mat</div>
+        </div>
+      </section>
+
+      <div className="hwrap" id="hwrap">
+        <div className="hstick"><div className="htrack" id="htrack">
+          <figure className="hcard"><img src={`${B}/img/night.jpg`} alt="Nuit" /><figcaption><span>23 mm · f/1.7</span></figcaption></figure>
+          <figure className="hcard"><img src={`${B}/img/portrait.jpg`} alt="Portrait" /><figcaption><span>Leica Authentic</span></figcaption></figure>
+          <figure className="hcard"><img src={`${B}/img/tele.jpg`} alt="Téléobjectif" /><figcaption><span>50 mm · f/1.9</span></figcaption></figure>
+          <figure className="hcard"><img src={`${B}/img/hand.jpg`} alt="En main" /><figcaption><span>En main</span></figcaption></figure>
+        </div></div>
+      </div>
+
+      <section className="cmp" id="galerie"><div className="w">
+        <div className="rv"><div className="k">Fiche</div><h2>Tout, sans détour.</h2></div>
+        <div className="specs rv">
+          <div><span>Écran</span><span>6,67&quot; AMOLED 1.5K · 144 Hz</span></div>
+          <div><span>Photo</span><span>50 + 50 + 12 MP Leica</span></div>
+          <div><span>Vidéo</span><span>4K 60 fps HDR10+</span></div>
+          <div><span>Batterie</span><span>5 000 mAh · 67 W</span></div>
+          <div><span>Résistance</span><span>IP68</span></div>
+        </div>
+      </div></section>
+
+      <footer><div className="w"><span>Page personnelle non officielle · photos Xiaomi · specs Xiaomi et GSMArena</span><span>2026</span></div></footer>
+
+      <div className="buy" id="buy"><div className="w">
+        <div className="p">Xiaomi 14T · 12/256 Go<b>299,99 €</b></div>
+        <a className="btn" href="https://www.mi.com/fr/product/xiaomi-14t/" target="_blank" rel="noopener">Précommander</a>
+      </div></div>
+    </main>
+  )
+}
