@@ -81,6 +81,43 @@ export default function Page() {
         })
       )
 
+      const prog = document.querySelector('#prog i')
+      const caps = qa('#d3caps .cap')
+      const d3sec = document.querySelector('.d3')
+      const onProg = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        const p = max > 0 ? window.scrollY / max : 0
+        if (prog) prog.style.transform = 'scaleX(' + p + ')'
+        if (d3sec && caps.length) {
+          const r = d3sec.getBoundingClientRect()
+          const span = r.height - window.innerHeight
+          const local = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0
+          const idx = local < 0.3 ? 0 : local < 0.66 ? 1 : 2
+          caps.forEach((c, i) => { c.classList.toggle('on', i === idx) })
+        }
+      }
+      window.addEventListener('scroll', onProg, { passive: true })
+      onProg()
+      const counters = qa('.cnt b')
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          const el = e.target
+          const to = Number(el.dataset.to)
+          const start = performance.now()
+          const dur = 2200
+          const tick = (now) => {
+            const t = Math.min(1, (now - start) / dur)
+            const eased = 1 - Math.pow(1 - t, 3)
+            el.textContent = Math.round(to * eased).toLocaleString('fr-FR')
+            if (t < 1) requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+          io.unobserve(el)
+        })
+      }, { threshold: 0.4 })
+      counters.forEach((c) => io.observe(c))
+
       const onScroll = () => {
         const bar = q('#buy'); const hero = q('.hero'); const foot = document.querySelector('footer')
         if (!bar || !hero || !foot) return
@@ -101,6 +138,8 @@ export default function Page() {
 
   return (
     <main>
+      <div className="prog" id="prog"><i /></div>
+
       <nav><div className="w"><div className="b">Xiaomi 14T</div><div className="l">
         <a href="#photo">Appareil photo</a><a href="#ecran">Écran</a><a href="#coloris">Coloris</a><a href="#galerie">Galerie</a>
       </div></div></nav>
@@ -114,10 +153,21 @@ export default function Page() {
           <p id="hp">Trois objectifs Leica, un écran 1.5K à 144 Hz et 67 W de charge. Regarde-le de près.</p>
         </div>
         <div className="scroll">Scroll pour explorer<i /></div>
+
+      <div className="marquee"><div className="mq" id="mq">
+        <span>LEICA SUMMILUX</span><span>144 HZ</span><span>4 000 NITS</span><span>67 W</span><span>DIMENSITY 8300</span><span>IP68</span>
+        <span>LEICA SUMMILUX</span><span>144 HZ</span><span>4 000 NITS</span><span>67 W</span><span>DIMENSITY 8300</span><span>IP68</span>
+      </div></div>
+
       </header>
 
       <section className="d3" id="d3">
         <div className="d3sticky">
+          <div className="d3caps" id="d3caps">
+            <div className="cap on" data-p="0"><em>01</em><b>Le dos</b><span>Verre mat, tranche titane.</span></div>
+            <div className="cap" data-p="1"><em>02</em><b>Les optiques</b><span>Trois objectifs Leica, 23 / 50 / 15 mm.</span></div>
+            <div className="cap" data-p="2"><em>03</em><b>L'écran</b><span>1.5K, 144 Hz, 4 000 nits en pic.</span></div>
+          </div>
           <Phone3D />
           <div className="d3label"><span>Vue 3D</span><b>Le dos, en vrai volume.</b></div>
         </div>
@@ -201,6 +251,13 @@ export default function Page() {
           <div><span>Batterie</span><span>5 000 mAh · 67 W</span></div>
           <div><span>Résistance</span><span>IP68</span></div>
         </div>
+      </div></section>
+
+      <section className="counters"><div className="w">
+        <div className="cnt rv"><b data-to="144">0</b><span>Hz d'affichage</span></div>
+        <div className="cnt rv"><b data-to="4000">0</b><span>nits en pic</span></div>
+        <div className="cnt rv"><b data-to="67">0</b><span>watts de charge</span></div>
+        <div className="cnt rv"><b data-to="50">0</b><span>mégapixels Leica</span></div>
       </div></section>
 
       <footer><div className="w"><span>Page personnelle non officielle · photos Xiaomi · specs Xiaomi et GSMArena</span><span>2026</span></div></footer>
