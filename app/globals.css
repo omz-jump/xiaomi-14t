@@ -116,3 +116,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .cnt b{display:block;font-size:clamp(28px,4.6vw,52px);font-weight:300;letter-spacing:-.04em}
 .cnt span{display:block;margin-top:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 @media (max-width:760px){.counters .w{grid-template-columns:repeat(2,1fr);padding:44px 0}.d3caps{left:6%;width:70vw;top:auto;bottom:16%}}
+
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+  .reveal,.mask span{opacity:1!important;transform:none!important;clip-path:none!important}
+}
