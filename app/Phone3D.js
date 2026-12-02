@@ -21,10 +21,15 @@ export default function Phone3D() {
   const holder = useRef(null)
 
   useEffect(() => {
-    let renderer, scene, camera, raf, st, ro, pmrem, envRT
+    let renderer, scene, camera, raf, st, ro, pmrem, envRT, vio, onVis, onMove
     let killed = false
     let progress = 0
     const mouse = { x: 0, y: 0 }
+    // Profil de rendu : allégé sur mobile / pointeur tactile
+    const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches
+    const dprCap = coarse ? 1.5 : 2
+    const SEG = coarse ? 14 : 40
+    const CURVE = coarse ? 14 : 32
 
     const build = async () => {
       const THREE = await import('three')
@@ -47,7 +52,7 @@ export default function Phone3D() {
       const h = el.clientHeight || 720
 
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap))
       renderer.setSize(w, h)
       renderer.toneMapping = THREE.ACESFilmicToneMapping
       renderer.toneMappingExposure = 1.05
@@ -86,7 +91,7 @@ export default function Phone3D() {
 
       // châssis metal
       const frameGeo = new THREE.ExtrudeGeometry(roundedRect(W + 0.045, H + 0.045, R + 0.02), {
-        depth: D + 0.02, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: 5, curveSegments: 32,
+        depth: D + 0.02, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: coarse ? 3 : 5, curveSegments: CURVE,
       })
       frameGeo.center()
       const frame = new THREE.Mesh(frameGeo, new THREE.MeshPhysicalMaterial({
@@ -96,7 +101,7 @@ export default function Phone3D() {
 
       // dos titane
       const backGeo = new THREE.ExtrudeGeometry(roundedRect(W, H, R), {
-        depth: D, bevelEnabled: true, bevelSize: 0.028, bevelThickness: 0.028, bevelSegments: 6, curveSegments: 32,
+        depth: D, bevelEnabled: true, bevelSize: 0.028, bevelThickness: 0.028, bevelSegments: coarse ? 4 : 6, curveSegments: CURVE,
       })
       backGeo.center()
       const back = new THREE.Mesh(backGeo, new THREE.MeshPhysicalMaterial({
@@ -162,7 +167,7 @@ export default function Phone3D() {
       const islandW = 1.16, islandH = 1.24
       const ic = { x: -0.16, y: H / 2 - 0.78 }
       const islandGeo = new THREE.ExtrudeGeometry(roundedRect(islandW, islandH, 0.3), {
-        depth: 0.055, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 24,
+        depth: 0.055, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: coarse ? 3 : 4, curveSegments: Math.max(12, CURVE - 8),
       })
       islandGeo.center()
       const island = new THREE.Mesh(islandGeo, new THREE.MeshPhysicalMaterial({
@@ -179,21 +184,21 @@ export default function Phone3D() {
       })
 
       const lens = (x, y, r, depth) => {
-        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(r, r, depth, 40), lensBody)
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(r, r, depth, SEG), lensBody)
         barrel.rotation.x = Math.PI / 2
         barrel.position.set(ic.x + x, ic.y + y, -D / 2 - 0.05 - depth / 2)
         phone.add(barrel)
 
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.84, r * 0.13, 20, 48), ringMat)
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.84, r * 0.13, coarse ? 10 : 20, coarse ? 28 : 48), ringMat)
         ring.position.set(barrel.position.x, barrel.position.y, -D / 2 - 0.05 - depth - 0.004)
         phone.add(ring)
 
-        const pupil = new THREE.Mesh(new THREE.CircleGeometry(r * 0.62, 40), glassMat)
+        const pupil = new THREE.Mesh(new THREE.CircleGeometry(r * 0.62, SEG), glassMat)
         pupil.position.set(barrel.position.x, barrel.position.y, -D / 2 - 0.05 - depth - 0.006)
         pupil.rotation.y = Math.PI
         phone.add(pupil)
 
-        const dot = new THREE.Mesh(new THREE.CircleGeometry(r * 0.16, 20), new THREE.MeshBasicMaterial({ color: 0x7fb0ff }))
+        const dot = new THREE.Mesh(new THREE.CircleGeometry(r * 0.16, coarse ? 12 : 20), new THREE.MeshBasicMaterial({ color: 0x7fb0ff }))
         dot.position.set(barrel.position.x - r * 0.22, barrel.position.y + r * 0.22, -D / 2 - 0.05 - depth - 0.008)
         dot.rotation.y = Math.PI
         phone.add(dot)
@@ -204,7 +209,7 @@ export default function Phone3D() {
       lens(-0.27, -0.3, 0.185, 0.07)
 
       // flash + capteur
-      const flash = new THREE.Mesh(new THREE.CircleGeometry(0.085, 28), new THREE.MeshPhysicalMaterial({ color: 0xfff3d6, emissive: 0xffe9b8, emissiveIntensity: 1.1, roughness: 0.4 }))
+      const flash = new THREE.Mesh(new THREE.CircleGeometry(0.085, coarse ? 16 : 28), new THREE.MeshPhysicalMaterial({ color: 0xfff3d6, emissive: 0xffe9b8, emissiveIntensity: 1.1, roughness: 0.4 }))
       flash.position.set(ic.x + 0.27, ic.y - 0.3, -D / 2 - 0.056)
       flash.rotation.y = Math.PI
       phone.add(flash)
@@ -252,15 +257,28 @@ export default function Phone3D() {
         onUpdate: (self) => { progress = self.progress },
       })
 
-      const onMove = (e) => {
+      onMove = (e) => {
         const r = el.getBoundingClientRect()
         mouse.x = ((e.clientX - r.left) / r.width - 0.5) * 2
         mouse.y = ((e.clientY - r.top) / r.height - 0.5) * 2
       }
-      window.addEventListener('pointermove', onMove)
+      if (!coarse) window.addEventListener('pointermove', onMove)
+
+      let inView = true
+      let pageHidden = false
+      vio = new IntersectionObserver(
+        (entries) => { entries.forEach((e) => { inView = e.isIntersecting }) },
+        { rootMargin: '25% 0px' }
+      )
+      vio.observe(el)
+      onVis = () => { pageHidden = document.hidden }
+      document.addEventListener('visibilitychange', onVis)
 
       const clock = new THREE.Clock()
+      renderer.render(scene, camera)
       const loop = () => {
+        raf = requestAnimationFrame(loop)
+        if (!inView || pageHidden) return
         const t = clock.getElapsedTime()
         const p = progress
 
@@ -275,7 +293,6 @@ export default function Phone3D() {
         shadow.scale.setScalar(1 - Math.sin(p * Math.PI) * 0.1)
 
         renderer.render(scene, camera)
-        raf = requestAnimationFrame(loop)
       }
       loop()
 
@@ -295,7 +312,11 @@ export default function Phone3D() {
       killed = true
       if (raf) cancelAnimationFrame(raf)
       if (ro) ro.disconnect()
+      if (vio) vio.disconnect()
+      if (onVis) document.removeEventListener('visibilitychange', onVis)
+      if (onMove) window.removeEventListener('pointermove', onMove)
       if (st && st.kill) st.kill()
+      if (scene) scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => m.dispose()) } })
       if (envRT) envRT.dispose()
       if (pmrem) pmrem.dispose()
       if (renderer) {
