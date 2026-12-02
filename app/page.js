@@ -94,7 +94,7 @@ export default function Page() {
           scrollTrigger: { trigger: '.stmt', start: 'top 74%' },
         })
 
-        qa('.spot h2, .cmp h2, .cols h2').forEach((h) => {
+        qa('.spot h2, .cmp h2, .cols h2, .cta h2').forEach((h) => {
           gsapMod.from(h, { y: 40, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 85%' } })
         })
 
@@ -105,7 +105,7 @@ export default function Page() {
 
       const sws = qa('#picker .sw')
       const imgs = qa('#stage img')
-      const names = ['Titan Black · verre mat', 'Titan Gray · verre mat', 'Titan Blue · verre mat', 'Lemon Green · finition PU']
+      const names = ['Titan Black Â· verre mat', 'Titan Gray Â· verre mat', 'Titan Blue Â· verre mat', 'Lemon Green Â· finition PU']
       const stage = q('#stage')
       const tints = ['rgba(72,72,82,.38)', 'rgba(116,116,132,.36)', 'rgba(43,68,112,.5)', 'rgba(134,179,44,.34)']
       let nameTimer = 0
@@ -213,16 +213,16 @@ export default function Page() {
       <div className="prog" id="prog"><i /></div>
 
       <nav><div className="w"><div className="b">Xiaomi 14T</div><div className="l">
-        <a href="#photo">Appareil photo</a><a href="#ecran">Écran</a><a href="#coloris">Coloris</a><a href="#galerie">Galerie</a>
+        <a href="#photo">Appareil photo</a><a href="#ecran">Ãcran</a><a href="#coloris">Coloris</a><a href="#galerie">Galerie</a>
       </div></div></nav>
 
       <header className="hero">
         <div className="bg"><Pic id="heroImg" file="hero" alt="Xiaomi 14T" width={1600} height={808} full={1600} sizes="100vw" eager /></div>
         <div className="veil" />
         <div className="in">
-          <div className="eyebrow" id="eb">Titan Black · Leica</div>
+          <div className="eyebrow" id="eb">Titan Black Â· Leica</div>
           <h1 id="h1"><span className="l"><span>Xiaomi</span></span><br /><span className="l"><span className="thin">14T</span></span></h1>
-          <p id="hp">Trois objectifs Leica, un écran 1.5K à 144 Hz et 67 W de charge. Regarde-le de près.</p>
+          <p id="hp">Trois objectifs Leica, un Ã©cran 1.5K Ã  144 Hz et 67 W de charge. Regarde-le de prÃ¨s.</p>
         </div>
         <div className="scroll">Scroll pour explorer<i /></div>
 
@@ -238,7 +238,7 @@ export default function Page() {
           <div className="d3caps" id="d3caps">
             <div className="cap on" data-p="0"><em>01</em><b>Le dos</b><span>Verre mat, tranche titane.</span></div>
             <div className="cap" data-p="1"><em>02</em><b>Les optiques</b><span>Trois objectifs Leica, 23 / 50 / 15 mm.</span></div>
-            <div className="cap" data-p="2"><em>03</em><b>L'écran</b><span>1.5K, 144 Hz, 4 000 nits en pic.</span></div>
+            <div className="cap" data-p="2"><em>03</em><b>L'Ã©cran</b><span>1.5K, 144 Hz, 4 000 nits en pic.</span></div>
           </div>
           <Phone3D />
           <div className="d3label"><span>Vue 3D</span><b>Le dos, en vrai volume.</b></div>
@@ -248,11 +248,11 @@ export default function Page() {
       <section className="stmt" id="stmt">
         <div className="w">
           <p className="big">
-            <span className="ln"><span>Un écran qui suit</span></span>
-            <span className="ln"><span>la lumière, un capteur</span></span>
+            <span className="ln"><span>Un Ã©cran qui suit</span></span>
+            <span className="ln"><span>la lumiÃ¨re, un capteur</span></span>
             <span className="ln"><span>qui la retient.</span></span>
           </p>
-          <div className="k">Summilux · 23 mm f/1.7</div>
+          <div className="k">Summilux Â· 23 mm f/1.7</div>
         </div>
       </section>
 
@@ -260,7 +260,7 @@ export default function Page() {
         <div className="media"><Pic className="plx" file="night" alt="Photo de nuit" width={1200} height={844} full={1200} sizes="100vw" /></div>
         <div className="txt rv">
           <div className="k">Appareil photo</div>
-          <h2>La nuit, sans trépied.</h2>
+          <h2>La nuit, sans trÃ©pied.</h2>
           <p>Capteur Sony IMX906 de 50 MP, ouverture f/1.7 et stabilisation optique. Ici : 23 mm, 1/50 s, ISO 800.</p>
         </div>
       </section>
@@ -270,24 +270,24 @@ export default function Page() {
         <div className="txt rv">
           <div className="k">Rendu Leica</div>
           <h2>Des couleurs qui tiennent.</h2>
-          <p>Deux signatures : Authentic pour la retenue, Vibrant pour la couleur. Le même sujet, deux regards.</p>
+          <p>Deux signatures : Authentic pour la retenue, Vibrant pour la couleur. Le mÃªme sujet, deux regards.</p>
         </div>
       </section>
 
       <section className="cmp" id="compare"><div className="w">
         <div className="rv">
           <div className="k">Comparaison</div>
-          <h2>Ce que ça donne, en chiffres.</h2>
+          <h2>Ce que Ã§a donne, en chiffres.</h2>
           <p className="lead">14T face au 14T Pro, sur les trois points qui comptent au quotidien.</p>
         </div>
         <div className="bars">
           {[
-            ['Charge rapide · 14T', '67 W', 56, false],
-            ['Charge rapide · 14T Pro', '120 W', 100, true],
-            ['Luminosité en pic · 14T', '4 000 nits', 100, false],
-            ['Luminosité en pic · 14T Pro', '4 000 nits', 100, true],
-            ['Poids · 14T', '195 g', 46, false],
-            ['Poids · 14T Pro', '209 g', 54, true],
+            ['Charge rapide Â· 14T', '67 W', 56, false],
+            ['Charge rapide Â· 14T Pro', '120 W', 100, true],
+            ['LuminositÃ© en pic Â· 14T', '4 000 nits', 100, false],
+            ['LuminositÃ© en pic Â· 14T Pro', '4 000 nits', 100, true],
+            ['Poids Â· 14T', '195 g', 46, false],
+            ['Poids Â· 14T Pro', '209 g', 54, true],
           ].map((row) => (
             <div className={row[3] ? 'bar acc' : 'bar'} key={row[0]}>
               <div className="top"><span>{row[0]}</span><span className="val">{row[1]}</span></div>
@@ -312,27 +312,27 @@ export default function Page() {
             <button className="sw" data-i="2" style={{ background: 'linear-gradient(150deg,#2b4470,#0b1220)' }} aria-label="Titan Blue" />
             <button className="sw" data-i="3" style={{ background: 'linear-gradient(150deg,#dcf395,#86b32c)' }} aria-label="Lemon Green" />
           </div>
-          <div className="cname" id="cname">Titan Black · verre mat</div>
+          <div className="cname" id="cname">Titan Black Â· verre mat</div>
         </div>
       </section>
 
       <div className="hwrap" id="hwrap">
         <div className="hstick"><div className="htrack" id="htrack">
-          <figure className="hcard"><Pic file="night" alt="Nuit" width={1200} height={844} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>23 mm · f/1.7</span></figcaption></figure>
+          <figure className="hcard"><Pic file="night" alt="Nuit" width={1200} height={844} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>23 mm Â· f/1.7</span></figcaption></figure>
           <figure className="hcard"><Pic file="portrait" alt="Portrait" width={1200} height={1014} full={1400} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>Leica Authentic</span></figcaption></figure>
-          <figure className="hcard"><Pic file="tele" alt="Téléobjectif" width={1200} height={1014} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>50 mm · f/1.9</span></figcaption></figure>
+          <figure className="hcard"><Pic file="tele" alt="TÃ©lÃ©objectif" width={1200} height={1014} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>50 mm Â· f/1.9</span></figcaption></figure>
           <figure className="hcard"><Pic file="hand" alt="En main" width={1200} height={616} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>En main</span></figcaption></figure>
         </div></div>
       </div>
 
       <section className="cmp" id="galerie"><div className="w">
-        <div className="rv"><div className="k">Fiche</div><h2>Tout, sans détour.</h2></div>
+        <div className="rv"><div className="k">Fiche</div><h2>Tout, sans dÃ©tour.</h2></div>
         <div className="specs rv">
-          <div><span>Écran</span><span>6,67&quot; AMOLED 1.5K · 144 Hz</span></div>
+          <div><span>Ãcran</span><span>6,67&quot; AMOLED 1.5K Â· 144 Hz</span></div>
           <div><span>Photo</span><span>50 + 50 + 12 MP Leica</span></div>
-          <div><span>Vidéo</span><span>4K 60 fps HDR10+</span></div>
-          <div><span>Batterie</span><span>5 000 mAh · 67 W</span></div>
-          <div><span>Résistance</span><span>IP68</span></div>
+          <div><span>VidÃ©o</span><span>4K 60 fps HDR10+</span></div>
+          <div><span>Batterie</span><span>5 000 mAh Â· 67 W</span></div>
+          <div><span>RÃ©sistance</span><span>IP68</span></div>
         </div>
       </div></section>
 
@@ -340,30 +340,44 @@ export default function Page() {
         <div className="cnt rv"><b data-to="144">0</b><span>Hz d'affichage</span></div>
         <div className="cnt rv"><b data-to="4000">0</b><span>nits en pic</span></div>
         <div className="cnt rv"><b data-to="67">0</b><span>watts de charge</span></div>
-        <div className="cnt rv"><b data-to="50">0</b><span>mégapixels Leica</span></div>
+        <div className="cnt rv"><b data-to="50">0</b><span>mÃ©gapixels Leica</span></div>
       </div></section>
+
+      <section className="cta" id="cta">
+        <div className="w">
+          <div className="k">Disponible</div>
+          <h2>Le 14T,<br /><span className="thin">en main.</span></h2>
+          <p>12/256 Go. Titan Black, Titan Gray, Titan Blue ou Lemon Green.</p>
+          <div className="ctarow">
+            <a className="btn" href="https://www.mi.com/fr/product/xiaomi-14t/" target="_blank" rel="noopener">Voir sur mi.com <i aria-hidden="true">↗</i></a>
+            <a className="ghost" href="#galerie">Fiche technique</a>
+          </div>
+          <div className="ctaprice"><b>299,99 €</b><span>Prix conseillé · 12/256 Go</span></div>
+        </div>
+        <span className="ctawm" aria-hidden="true">14T</span>
+      </section>
 
       <footer>
         <div className="w ftop">
           <div className="fbrand">Xiaomi 14T</div>
           <div className="fnav">
             <a href="#photo">Appareil photo</a>
-            <a href="#ecran">Écran</a>
+            <a href="#ecran">Ãcran</a>
             <a href="#coloris">Coloris</a>
             <a href="#galerie">Fiche technique</a>
           </div>
         </div>
         <div className="w fbot">
-          <span>Page personnelle non officielle · photos Xiaomi · specs Xiaomi et GSMArena</span>
+          <span>Page personnelle non officielle Â· photos Xiaomi Â· specs Xiaomi et GSMArena</span>
           <span>2026</span>
         </div>
       </footer>
 
       <div className="buy" id="buy"><div className="w">
-        <div className="p">Xiaomi 14T · 12/256 Go<b>299,99 €</b></div>
+        <div className="p">Xiaomi 14T Â· 12/256 Go<b>299,99 â¬</b></div>
         <div className="ba">
           <a className="ghost" href="#galerie">Fiche technique</a>
-          <a className="btn" href="https://www.mi.com/fr/product/xiaomi-14t/" target="_blank" rel="noopener">Précommander</a>
+          <a className="btn" href="https://www.mi.com/fr/product/xiaomi-14t/" target="_blank" rel="noopener">PrÃ©commander</a>
         </div>
       </div></div>
     </main>
