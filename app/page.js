@@ -90,14 +90,25 @@ export default function Page() {
       const sws = qa('#picker .sw')
       const imgs = qa('#stage img')
       const names = ['Titan Black · verre mat', 'Titan Gray · verre mat', 'Titan Blue · verre mat', 'Lemon Green · finition PU']
+      const stage = q('#stage')
+      const tints = ['rgba(72,72,82,.38)', 'rgba(116,116,132,.36)', 'rgba(43,68,112,.5)', 'rgba(134,179,44,.34)']
+      let nameTimer = 0
       sws.forEach((sw) =>
         sw.addEventListener('click', () => {
           sws.forEach((s) => s.classList.remove('on'))
           sw.classList.add('on')
           const i = Number(sw.dataset.i)
           imgs.forEach((im, k) => im.classList.toggle('on', k === i))
+          if (stage) stage.style.setProperty('--tint', tints[i] || tints[0])
           const label = q('#cname')
-          if (label) label.textContent = names[i]
+          if (label) {
+            label.classList.add('swap')
+            clearTimeout(nameTimer)
+            nameTimer = window.setTimeout(() => {
+              label.textContent = names[i]
+              label.classList.remove('swap')
+            }, 200)
+          }
         })
       )
 
