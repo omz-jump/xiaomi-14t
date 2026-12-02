@@ -316,11 +316,28 @@ export default function Page() {
         <div className="cnt rv"><b data-to="50">0</b><span>mégapixels Leica</span></div>
       </div></section>
 
-      <footer><div className="w"><span>Page personnelle non officielle · photos Xiaomi · specs Xiaomi et GSMArena</span><span>2026</span></div></footer>
+      <footer>
+        <div className="w ftop">
+          <div className="fbrand">Xiaomi 14T</div>
+          <div className="fnav">
+            <a href="#photo">Appareil photo</a>
+            <a href="#ecran">Écran</a>
+            <a href="#coloris">Coloris</a>
+            <a href="#galerie">Fiche technique</a>
+          </div>
+        </div>
+        <div className="w fbot">
+          <span>Page personnelle non officielle · photos Xiaomi · specs Xiaomi et GSMArena</span>
+          <span>2026</span>
+        </div>
+      </footer>
 
       <div className="buy" id="buy"><div className="w">
         <div className="p">Xiaomi 14T · 12/256 Go<b>299,99 €</b></div>
-        <a className="btn" href="https://www.mi.com/fr/product/xiaomi-14t/" target="_blank" rel="noopener">Précommander</a>
+        <div className="ba">
+          <a className="ghost" href="#galerie">Fiche technique</a>
+          <a className="btn" href="https://www.mi.com/fr/product/xiaomi-14t/" target="_blank" rel="noopener">Précommander</a>
+        </div>
       </div></div>
     </main>
   )
