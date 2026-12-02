@@ -44,10 +44,21 @@ export default function Page() {
       const qa = (s) => Array.from(document.querySelectorAll(s))
 
       ctx = gsapMod.context(() => {
-        gsapMod.to('#eb', { opacity: 1, duration: 1.2, delay: 0.2 })
-        gsapMod.to('#h1 .l span', { y: 0, duration: 1.6, stagger: 0.14, delay: 0.35, ease: 'expo.out' })
-        gsapMod.to('#hp', { opacity: 1, duration: 1.4, delay: 0.9 })
-        gsapMod.to('#heroImg', { scale: 1, duration: 2.4, ease: 'power2.out' })
+        const calmEntrance = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (calmEntrance) {
+          gsapMod.set(['#eb', '#hp', '.scroll'], { opacity: 1, y: 0 })
+          gsapMod.set('#h1 .l span', { y: 0 })
+          gsapMod.set('#heroImg', { scale: 1, filter: 'none' })
+        } else {
+          const heroTl = gsapMod.timeline({ defaults: { ease: 'expo.out' } })
+          heroTl
+            .set('#heroImg', { scale: 1.2, filter: 'blur(14px)' }, 0)
+            .to('#heroImg', { scale: 1, filter: 'blur(0px)', duration: 2.8, ease: 'power2.out' }, 0)
+            .fromTo('#eb', { opacity: 0, letterSpacing: '0.42em' }, { opacity: 1, letterSpacing: '0.26em', duration: 1.7 }, 0.1)
+            .to('#h1 .l span', { y: 0, duration: 1.7, stagger: 0.13 }, 0.25)
+            .fromTo('#hp', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.4 }, 0.9)
+            .fromTo('.scroll', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.2 }, 1.45)
+        }
 
         qa('.plx').forEach((img) => {
           gsapMod.fromTo(img, { yPercent: -8 }, {
