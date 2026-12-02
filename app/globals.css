@@ -136,3 +136,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   }
   .reveal,.mask span{opacity:1!important;transform:none!important;clip-path:none!important}
 }
+
+/* footer + cta */
+.w.ftop{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.fbrand{font-size:clamp(20px,3vw,28px);font-weight:600;letter-spacing:-.02em;color:#e8e8ed;text-transform:uppercase}
+.fnav{display:flex;gap:24px;flex-wrap:wrap;font-size:12.5px;color:#9a9aa2}
+.fnav a{transition:color .4s var(--ease)}
+.fnav a:hover{color:#fff}
+.w.fbot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.buy .ba{display:flex;align-items:center;gap:10px}
+.buy .ghost{font-size:12.5px;color:#c9c9d0;border:1px solid rgba(255,255,255,.22);padding:10px 16px;border-radius:999px;transition:border-color .4s,color .4s;white-space:nowrap}
+.buy .ghost:hover{border-color:#fff;color:#fff}
+@media(max-width:560px){.buy .ghost{display:none}.fnav{gap:18px}}
