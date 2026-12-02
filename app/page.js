@@ -5,6 +5,26 @@ import Phone3D from './Phone3D'
 
 const B = '/xiaomi-14t'
 
+function Pic({ file, alt, id, className, width, height, full, sizes, eager }) {
+  return (
+    <picture>
+      <source type="image/webp" srcSet={`${B}/img/${file}-800.webp 800w, ${B}/img/${file}.webp ${full}w`} sizes={sizes} />
+      <img
+        id={id}
+        className={className}
+        src={`${B}/img/${file}.jpg`}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={eager ? 'high' : 'auto'}
+      />
+    </picture>
+  )
+}
+
 export default function Page() {
   useEffect(() => {
     let ctx
@@ -145,7 +165,7 @@ export default function Page() {
       </div></div></nav>
 
       <header className="hero">
-        <div className="bg"><img id="heroImg" src={`${B}/img/hero.jpg`} alt="Xiaomi 14T" /></div>
+        <div className="bg"><Pic id="heroImg" file="hero" alt="Xiaomi 14T" width={1600} height={808} full={1600} sizes="100vw" eager /></div>
         <div className="veil" />
         <div className="in">
           <div className="eyebrow" id="eb">Titan Black · Leica</div>
@@ -174,7 +194,7 @@ export default function Page() {
       </section>
 
       <section className="spot" id="photo">
-        <div className="media"><img className="plx" src={`${B}/img/night.jpg`} alt="Photo de nuit" /></div>
+        <div className="media"><Pic className="plx" file="night" alt="Photo de nuit" width={1200} height={844} full={1200} sizes="100vw" /></div>
         <div className="txt rv">
           <div className="k">Appareil photo</div>
           <h2>La nuit, sans trépied.</h2>
@@ -183,7 +203,7 @@ export default function Page() {
       </section>
 
       <section className="spot right" id="ecran">
-        <div className="media"><img className="plx" src={`${B}/img/portrait.jpg`} alt="Portrait Leica" /></div>
+        <div className="media"><Pic className="plx" file="portrait" alt="Portrait Leica" width={1200} height={1014} full={1400} sizes="100vw" /></div>
         <div className="txt rv">
           <div className="k">Rendu Leica</div>
           <h2>Des couleurs qui tiennent.</h2>
@@ -216,10 +236,10 @@ export default function Page() {
 
       <section className="cols" id="coloris">
         <div className="stage" id="stage">
-          <img className="on" src={`${B}/img/hero.jpg`} alt="Titan Black" />
-          <img src={`${B}/img/angle.jpg`} alt="Titan Gray" />
-          <img src={`${B}/img/hand.jpg`} alt="Titan Blue" />
-          <img src={`${B}/img/lens.jpg`} alt="Lemon Green" />
+          <Pic className="on" file="hero" alt="Titan Black" width={1600} height={808} full={1600} sizes="(max-width:700px) 70vw, 420px" />
+          <Pic file="angle" alt="Titan Gray" width={1500} height={857} full={1400} sizes="(max-width:700px) 70vw, 420px" />
+          <Pic file="hand" alt="Titan Blue" width={1200} height={616} full={1200} sizes="(max-width:700px) 70vw, 420px" />
+          <Pic file="lens" alt="Lemon Green" width={1400} height={803} full={1400} sizes="(max-width:700px) 70vw, 420px" />
         </div>
         <div className="w in rv">
           <h2>Quatre finitions.</h2>
@@ -235,10 +255,10 @@ export default function Page() {
 
       <div className="hwrap" id="hwrap">
         <div className="hstick"><div className="htrack" id="htrack">
-          <figure className="hcard"><img src={`${B}/img/night.jpg`} alt="Nuit" /><figcaption><span>23 mm · f/1.7</span></figcaption></figure>
-          <figure className="hcard"><img src={`${B}/img/portrait.jpg`} alt="Portrait" /><figcaption><span>Leica Authentic</span></figcaption></figure>
-          <figure className="hcard"><img src={`${B}/img/tele.jpg`} alt="Téléobjectif" /><figcaption><span>50 mm · f/1.9</span></figcaption></figure>
-          <figure className="hcard"><img src={`${B}/img/hand.jpg`} alt="En main" /><figcaption><span>En main</span></figcaption></figure>
+          <figure className="hcard"><Pic file="night" alt="Nuit" width={1200} height={844} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>23 mm · f/1.7</span></figcaption></figure>
+          <figure className="hcard"><Pic file="portrait" alt="Portrait" width={1200} height={1014} full={1400} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>Leica Authentic</span></figcaption></figure>
+          <figure className="hcard"><Pic file="tele" alt="Téléobjectif" width={1200} height={1014} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>50 mm · f/1.9</span></figcaption></figure>
+          <figure className="hcard"><Pic file="hand" alt="En main" width={1200} height={616} full={1200} sizes="(max-width:900px) 80vw, 560px" /><figcaption><span>En main</span></figcaption></figure>
         </div></div>
       </div>
 
