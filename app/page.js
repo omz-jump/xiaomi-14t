@@ -78,6 +78,11 @@ export default function Page() {
           })
         }
 
+        gsapMod.to('.stmt .ln > span', {
+          y: 0, duration: 1.6, stagger: 0.14, ease: 'expo.out',
+          scrollTrigger: { trigger: '.stmt', start: 'top 74%' },
+        })
+
         qa('.spot h2, .cmp h2, .cols h2').forEach((h) => {
           gsapMod.from(h, { y: 40, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 85%' } })
         })
@@ -226,6 +231,17 @@ export default function Page() {
           </div>
           <Phone3D />
           <div className="d3label"><span>Vue 3D</span><b>Le dos, en vrai volume.</b></div>
+        </div>
+      </section>
+
+      <section className="stmt" id="stmt">
+        <div className="w">
+          <p className="big">
+            <span className="ln"><span>Un écran qui suit</span></span>
+            <span className="ln"><span>la lumière, un capteur</span></span>
+            <span className="ln"><span>qui la retient.</span></span>
+          </p>
+          <div className="k">Summilux · 23 mm f/1.7</div>
         </div>
       </section>
 
