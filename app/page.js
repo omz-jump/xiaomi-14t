@@ -138,6 +138,31 @@ export default function Page() {
       }, { threshold: 0.4 })
       counters.forEach((c) => io.observe(c))
 
+      // gallery cards: pointer tilt + sheen
+      const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches
+      const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (finePointer && !calmMotion) {
+        qa('.hcard').forEach((card) => {
+          const move = (e) => {
+            const r = card.getBoundingClientRect()
+            const px = (e.clientX - r.left) / r.width - 0.5
+            const py = (e.clientY - r.top) / r.height - 0.5
+            card.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg')
+            card.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg')
+            card.style.setProperty('--mx', ((px + 0.5) * 100).toFixed(1) + '%')
+            card.style.setProperty('--my', ((py + 0.5) * 100).toFixed(1) + '%')
+            card.style.setProperty('--tz', '1')
+          }
+          const leave = () => {
+            card.style.setProperty('--rx', '0deg')
+            card.style.setProperty('--ry', '0deg')
+            card.style.setProperty('--tz', '0')
+          }
+          card.addEventListener('pointermove', move)
+          card.addEventListener('pointerleave', leave)
+        })
+      }
+
       const onScroll = () => {
         const bar = q('#buy'); const hero = q('.hero'); const foot = document.querySelector('footer')
         if (!bar || !hero || !foot) return
