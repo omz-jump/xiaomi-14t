@@ -200,6 +200,10 @@ export default function Phone3D() {
         ring.position.set(barrel.position.x, barrel.position.y, -D / 2 - 0.05 - depth - 0.004)
         phone.add(ring)
 
+        const flange = new THREE.Mesh(new THREE.TorusGeometry(r * 0.97, r * 0.05, coarse ? 8 : 14, coarse ? 24 : 40), ringMat)
+        flange.position.set(barrel.position.x, barrel.position.y, -D / 2 - 0.05 - depth + 0.011)
+        phone.add(flange)
+
         const pupil = new THREE.Mesh(new THREE.CircleGeometry(r * 0.62, SEG), glassMat)
         pupil.position.set(barrel.position.x, barrel.position.y, -D / 2 - 0.05 - depth - 0.006)
         pupil.rotation.y = Math.PI
