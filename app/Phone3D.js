@@ -55,7 +55,7 @@ export default function Phone3D() {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap))
       renderer.setSize(w, h)
       renderer.toneMapping = THREE.ACESFilmicToneMapping
-      renderer.toneMappingExposure = 1.05
+      renderer.toneMappingExposure = 1.12
       renderer.outputColorSpace = THREE.SRGBColorSpace
       el.appendChild(renderer.domElement)
 
@@ -81,6 +81,13 @@ export default function Phone3D() {
       fill.position.set(-3, 2.2, 4)
       scene.add(fill)
       scene.add(new THREE.AmbientLight(0xffffff, 0.35))
+      // halo d'écran + réflecteur doux : profondeur du verre et des anneaux
+      const screenGlow = new THREE.PointLight(0x7fa8ff, 3.4, 7, 2)
+      screenGlow.position.set(0, 0.25, 1.15)
+      scene.add(screenGlow)
+      const topSoft = new THREE.DirectionalLight(0xffffff, 1.5)
+      topSoft.position.set(0, 8, 2.5)
+      scene.add(topSoft)
 
       const root = new THREE.Group()
       scene.add(root)
@@ -105,7 +112,7 @@ export default function Phone3D() {
       })
       backGeo.center()
       const back = new THREE.Mesh(backGeo, new THREE.MeshPhysicalMaterial({
-        color: 0x24252b, metalness: 0.95, roughness: 0.34, clearcoat: 0.9, clearcoatRoughness: 0.22, envMapIntensity: 1.25,
+        color: 0x24252b, metalness: 0.95, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 1.35,
       }))
       phone.add(back)
 
