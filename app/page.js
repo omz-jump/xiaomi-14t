@@ -91,7 +91,9 @@ export default function Page() {
         })
 
         const track = q('#htrack')
-        if (track) {
+        const hwrapEl = q('#hwrap')
+        if (track && hwrapEl && !softScroll) hwrapEl.classList.add('reduced')
+        if (track && softScroll) {
           gsapMod.to(track, {
             x: () => -(track.scrollWidth - window.innerWidth + 48),
             ease: 'none',
