@@ -196,3 +196,11 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .ctaprice span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .ctawm{position:absolute;right:-.04em;bottom:-.2em;font-size:clamp(170px,32vw,420px);line-height:.78;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;user-select:none}
 @media (max-width:560px){.cta{padding:var(--section) 0}.ctawm{font-size:46vw;bottom:-.14em}}
+
+
+/* galerie : repli natif (mobile, pointeur tactile, motion reduite) */
+.hwrap.reduced{height:auto}
+.hwrap.reduced .hstick{position:relative;height:auto;min-height:0;padding:clamp(60px,9vw,110px) 0;overflow:visible}
+.hwrap.reduced .htrack{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;will-change:auto;scrollbar-width:none;padding-bottom:8px}
+.hwrap.reduced .htrack::-webkit-scrollbar{display:none}
+.hwrap.reduced .hcard{scroll-snap-align:center}
