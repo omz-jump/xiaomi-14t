@@ -35,10 +35,14 @@ export default function Page() {
       const stMod = (await import('gsap/ScrollTrigger')).default
       const LenisMod = (await import('lenis')).default
       gsapMod.registerPlugin(stMod)
-      lenis = new LenisMod({ duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) })
-      const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop) }
-      raf = requestAnimationFrame(loop)
-      lenis.on('scroll', stMod.update)
+      // scroll natif sur mobile / pointeur tactile ou motion reduite : moins de travail par frame
+      const softScroll = !window.matchMedia('(hover: none), (pointer: coarse)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      lenis = softScroll ? new LenisMod({ duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) }) : null
+      if (lenis) {
+        const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop) }
+        raf = requestAnimationFrame(loop)
+        lenis.on('scroll', stMod.update)
+      }
 
       const q = (s) => document.querySelector(s)
       const qa = (s) => Array.from(document.querySelectorAll(s))
@@ -60,12 +64,14 @@ export default function Page() {
             .fromTo('.scroll', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.2 }, 1.45)
         }
 
-        qa('.plx').forEach((img) => {
-          gsapMod.fromTo(img, { yPercent: -8 }, {
-            yPercent: 8, ease: 'none',
-            scrollTrigger: { trigger: img.closest('.spot'), start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+        if (softScroll) {
+          qa('.plx').forEach((img) => {
+            gsapMod.fromTo(img, { yPercent: -8 }, {
+              yPercent: 8, ease: 'none',
+              scrollTrigger: { trigger: img.closest('.spot'), start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+            })
           })
-        })
+        }
 
         gsapMod.to('#heroImg', {
           yPercent: 12, ease: 'none',
