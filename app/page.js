@@ -241,7 +241,7 @@ export default function Page() {
   }, [])
 
   return (
-    <main>
+    <main id="top">
       <div className="prog" id="prog"><i /></div>
 
       <nav><div className="w"><div className="b">Xiaomi 14T</div><div className="l">
@@ -419,7 +419,7 @@ export default function Page() {
         </div>
         <div className="w fbot">
           <span>Page personnelle non officielle · photos Xiaomi · specs Xiaomi et GSMArena</span>
-          <span>2026</span>
+          <span className="fend"><span>2026</span><a className="ftop-link" href="#top">Haut de page <i aria-hidden="true">↑</i></a></span>
         </div>
       </footer>
 
