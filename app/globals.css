@@ -216,3 +216,9 @@ footer a:hover{color:var(--ink)}
 /* skip link */
 .skip{position:fixed;left:12px;top:-64px;z-index:120;background:#f5f5f7;color:#000;font-size:13px;font-weight:600;padding:10px 16px;border-radius:8px;transition:top .3s var(--ease)}
 .skip:focus-visible,.skip:focus{top:12px;outline:2px solid var(--acc);outline-offset:2px}
+
+/* mobile paint cost */
+@media (max-width:900px){
+.cmp,.counters,section.cta,footer{content-visibility:auto;contain-intrinsic-size:auto 880px}
+.hwrap,.hcard{contain:paint}
+}
