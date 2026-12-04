@@ -204,3 +204,11 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .hwrap.reduced .htrack{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;will-change:auto;scrollbar-width:none;padding-bottom:8px}
 .hwrap.reduced .htrack::-webkit-scrollbar{display:none}
 .hwrap.reduced .hcard{scroll-snap-align:center}
+
+/* footer polish */
+footer a{transition:color .45s var(--ease)}
+footer a:hover{color:var(--ink)}
+.fbot .fend{display:inline-flex;align-items:center;gap:18px}
+.ftop-link{color:var(--mut);display:inline-flex;align-items:center;gap:7px;letter-spacing:.02em}
+.ftop-link i{font-style:normal;transition:transform .45s var(--ease)}
+.ftop-link:hover i{transform:translateY(-3px)}
