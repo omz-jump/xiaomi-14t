@@ -56,12 +56,12 @@ export default function Page() {
         } else {
           const heroTl = gsapMod.timeline({ defaults: { ease: 'expo.out' } })
           heroTl
-            .set('#heroImg', { scale: 1.2, filter: 'blur(14px)' }, 0)
-            .to('#heroImg', { scale: 1, filter: 'blur(0px)', duration: 2.8, ease: 'power2.out' }, 0)
-            .fromTo('#eb', { opacity: 0, letterSpacing: '0.42em' }, { opacity: 1, letterSpacing: '0.26em', duration: 1.7 }, 0.1)
-            .to('#h1 .l span', { y: 0, duration: 1.7, stagger: 0.13 }, 0.25)
-            .fromTo('#hp', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.4 }, 0.9)
-            .fromTo('.scroll', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.2 }, 1.45)
+            .set('#heroImg', { scale: 1.16, filter: 'blur(9px)' }, 0)
+            .to('#heroImg', { scale: 1, filter: 'blur(0px)', duration: 2.0, ease: 'power2.out' }, 0)
+            .fromTo('#eb', { opacity: 0, letterSpacing: '0.40em' }, { opacity: 1, letterSpacing: '0.26em', duration: 1.25 }, 0.05)
+            .to('#h1 .l span', { y: 0, duration: 1.35, stagger: 0.1 }, 0.18)
+            .fromTo('#hp', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.15 }, 0.7)
+            .fromTo('.scroll', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1 }, 1.15)
         }
 
         if (softScroll) {
