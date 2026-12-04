@@ -242,6 +242,7 @@ export default function Page() {
 
   return (
     <main id="top">
+      <a className="skip" href="#photo">Aller au contenu</a>
       <div className="prog" id="prog"><i /></div>
 
       <nav><div className="w"><div className="b">Xiaomi 14T</div><div className="l">
