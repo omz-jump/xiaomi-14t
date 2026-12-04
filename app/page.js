@@ -124,25 +124,41 @@ export default function Page() {
       const names = ['Titan Black · verre mat', 'Titan Gray · verre mat', 'Titan Blue · verre mat', 'Lemon Green · finition PU']
       const stage = q('#stage')
       const tints = ['rgba(72,72,82,.38)', 'rgba(116,116,132,.36)', 'rgba(43,68,112,.5)', 'rgba(134,179,44,.34)']
+      const picker = q('#picker')
       let nameTimer = 0
-      sws.forEach((sw) =>
-        sw.addEventListener('click', () => {
-          sws.forEach((s) => s.classList.remove('on'))
-          sw.classList.add('on')
-          const i = Number(sw.dataset.i)
-          imgs.forEach((im, k) => im.classList.toggle('on', k === i))
-          if (stage) stage.style.setProperty('--tint', tints[i] || tints[0])
-          const label = q('#cname')
-          if (label) {
-            label.classList.add('swap')
-            clearTimeout(nameTimer)
-            nameTimer = window.setTimeout(() => {
-              label.textContent = names[i]
-              label.classList.remove('swap')
-            }, 200)
-          }
+      let cur = Math.max(0, sws.findIndex((s) => s.classList.contains('on')))
+      const select = (i, focus) => {
+        cur = (i + sws.length) % sws.length
+        sws.forEach((sw, k) => {
+          const on = k === cur
+          sw.classList.toggle('on', on)
+          sw.setAttribute('aria-pressed', on ? 'true' : 'false')
         })
-      )
+        imgs.forEach((im, k) => im.classList.toggle('on', k === cur))
+        if (stage) stage.style.setProperty('--tint', tints[cur] || tints[0])
+        const label = q('#cname')
+        if (label) {
+          label.classList.add('swap')
+          clearTimeout(nameTimer)
+          nameTimer = window.setTimeout(() => {
+            label.textContent = names[cur]
+            label.classList.remove('swap')
+          }, 200)
+        }
+        if (focus) sws[cur].focus()
+      }
+      sws.forEach((sw, k) => {
+        sw.setAttribute('aria-pressed', sw.classList.contains('on') ? 'true' : 'false')
+        sw.addEventListener('click', () => select(k))
+      })
+      if (picker) {
+        picker.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(cur + 1, true) }
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(cur - 1, true) }
+          else if (e.key === 'Home') { e.preventDefault(); select(0, true) }
+          else if (e.key === 'End') { e.preventDefault(); select(sws.length - 1, true) }
+        })
+      }
 
       const prog = document.querySelector('#prog i')
       const caps = qa('#d3caps .cap')
