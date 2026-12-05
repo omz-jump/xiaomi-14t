@@ -222,3 +222,14 @@ footer a:hover{color:var(--ink)}
 .cmp,.counters,section.cta,footer{content-visibility:auto;contain-intrinsic-size:auto 880px}
 .hwrap,.hcard{contain:paint}
 }
+
+/* polish pass : focus, ancres, footer */
+section[id],footer{scroll-margin-top:64px}
+a:focus-visible,button:focus-visible,.btn:focus-visible,.ghost:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.fnav a{position:relative;transition:color .45s var(--ease)}
+.fnav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease);opacity:.6}
+.fnav a:hover::after,.fnav a:focus-visible::after{transform:scaleX(1)}
+.ghost{transition:border-color .5s var(--ease),color .5s var(--ease),transform .5s var(--ease)}
+.ghost:hover{transform:translateY(-1px)}
+.ftop-link{display:inline-flex;gap:6px;align-items:center;transition:opacity .4s var(--ease)}
+.ftop-link:hover{opacity:.65}
