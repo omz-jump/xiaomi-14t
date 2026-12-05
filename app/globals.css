@@ -233,3 +233,11 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,.ghost:focus-visible{out
 .ghost:hover{transform:translateY(-1px)}
 .ftop-link{display:inline-flex;gap:6px;align-items:center;transition:opacity .4s var(--ease)}
 .ftop-link:hover{opacity:.65}
+
+/* sans JS : le hero et le manifeste restent lisibles */
+@media (scripting: none){
+  .hero .eyebrow,.hero p,.scroll{opacity:1!important}
+  .hero h1 .l span,.stmt .ln > span{transform:none!important}
+  .d3caps .cap{display:none}
+  .d3caps .cap.on{display:block}
+}
