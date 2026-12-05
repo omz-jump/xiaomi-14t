@@ -56,10 +56,10 @@ export default function Page() {
         } else {
           const heroTl = gsapMod.timeline({ defaults: { ease: 'expo.out' } })
           heroTl
-            .set('#heroImg', { scale: 1.16, filter: 'blur(9px)' }, 0)
-            .to('#heroImg', { scale: 1, filter: 'blur(0px)', duration: 2.0, ease: 'power2.out' }, 0)
+            .set('#heroImg', { scale: 1.12, filter: 'blur(6px)' }, 0)
+            .to('#heroImg', { scale: 1, filter: 'blur(0px)', duration: 1.35, ease: 'power2.out' }, 0)
             .fromTo('#eb', { opacity: 0, letterSpacing: '0.40em' }, { opacity: 1, letterSpacing: '0.26em', duration: 1.25 }, 0.05)
-            .to('#h1 .l span', { y: 0, duration: 1.35, stagger: 0.1 }, 0.18)
+            .to('#h1 .l span', { y: 0, duration: 1.15, stagger: 0.09 }, 0.08)
             .fromTo('#hp', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.15 }, 0.7)
             .fromTo('.scroll', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1 }, 1.15)
         }
