@@ -364,13 +364,13 @@ export default function Page() {
         </div>
         <div className="w in rv">
           <h2>Quatre finitions.</h2>
-          <div className="picker" id="picker">
+          <div className="picker" id="picker" role="group" aria-label="Coloris">
             <button className="sw on" data-i="0" style={{ background: 'linear-gradient(150deg,#2a2a30,#0a0a0c)' }} aria-label="Titan Black" />
             <button className="sw" data-i="1" style={{ background: 'linear-gradient(150deg,#4f4f58,#1b1b21)' }} aria-label="Titan Gray" />
             <button className="sw" data-i="2" style={{ background: 'linear-gradient(150deg,#2b4470,#0b1220)' }} aria-label="Titan Blue" />
             <button className="sw" data-i="3" style={{ background: 'linear-gradient(150deg,#dcf395,#86b32c)' }} aria-label="Lemon Green" />
           </div>
-          <div className="cname" id="cname">Titan Black · verre mat</div>
+          <div className="cname" id="cname" aria-live="polite">Titan Black · verre mat</div>
         </div>
       </section>
 
