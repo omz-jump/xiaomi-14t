@@ -134,7 +134,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     animation-iteration-count:1!important;
     transition-duration:.001ms!important;
   }
-  .reveal,.mask span,.stmt .ln > span{opacity:1!important;transform:none!important;clip-path:none!important}
+  .reveal,.rv,.mask span,.stmt .ln > span,.spot h2,.cmp h2,.cols h2,.optTxt h2,.cta h2{opacity:1!important;transform:none!important;clip-path:none!important}
 }
 
 /* statement */
