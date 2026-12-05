@@ -151,6 +151,13 @@ export default function Page() {
         sw.setAttribute('aria-pressed', sw.classList.contains('on') ? 'true' : 'false')
         sw.addEventListener('click', () => select(k))
       })
+      // precharge les quatre coloris : le passage d'une finition a l'autre ne doit jamais blanchir
+      imgs.forEach((im) => {
+        const pic = im.closest('picture')
+        const src = (pic && pic.querySelector('source[type="image/webp"]') ? pic.querySelector('source[type="image/webp"]').getAttribute('srcset') : '') || im.getAttribute('src') || ''
+        const first = src.split(',')[0].trim().split(' ')[0]
+        if (first) { const pre = new window.Image(); pre.decoding = 'async'; pre.src = first }
+      })
       if (picker) {
         picker.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(cur + 1, true) }
